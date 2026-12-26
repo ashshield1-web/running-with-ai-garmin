@@ -17,5 +17,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install Garmin client
+        run: pip install garmin-connect-personal-api-python
+
       - name: Run Garmin sync
+        env:
+          GARMIN_PERSONAL_API_KEY: ${{ secrets.GARMIN_PERSONAL_API_KEY }}
         run: python garmin_sync.py
