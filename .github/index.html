@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running with AI - Toledo 2027</title>
+<style>
+:root {
+  --bg:#101411;
+  --panel:#1b221d;
+  --lime:#b5f542;
+  --text:#f2f5ef;
+  --muted:#9da99e;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:20px;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {padding:20px 0;border-bottom:1px solid #303b32}
+h1 {color:var(--lime);font-size:26px;margin:0}
+.subtitle {color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:8px}
+h2 {font-size:18px;margin:26px 0 12px}
+nav {display:flex;gap:18px;overflow:auto;padding:18px 0}
+nav a {color:var(--lime);text-decoration:none;white-space:nowrap;font-size:13px}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel {background:var(--panel);border:1px solid #303b32;border-radius:12px;padding:16px;min-width:0}
+.small {font-size:12px;color:var(--muted)}
+.metric {font-size:27px;font-weight:bold;color:var(--lime);margin:10px 0}
+.activity {padding:13px 0;border-bottom:1px solid #303b32}
+.activity:last-child {border:0}
+footer {margin-top:30px;text-align:center;color:var(--muted);font-size:11px}
+@media(min-width:700px) {
+ body {max-width:1000px;margin:auto}
+ .grid {grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>RUNNING WITH AI</h1>
+<div class="subtitle">ROAD TO TOLEDO 2027</div>
+</header>
+
+<nav>
+<a href="#overview">Overview</a>
+<a href="#recovery">Recovery</a>
+<a href="#training">Training</a>
+<a href="#goal">Marathon goal</a>
+</nav>
+
+<section id="overview">
+<h2>Performance overview</h2>
+<div class="grid">
+<div class="panel">
+<div class="small">HRV LAST NIGHT</div>
+<div class="metric" id="hrv">--</div>
+<div class="small" id="hrvStatus">Loading...</div>
+</div>
+<div class="panel">
+<div class="small">SLEEP LAST NIGHT</div>
+<div class="metric" id="sleep">--</div>
+<div class="small">Recorded sleep</div>
+</div>
+<div class="panel">
+<div class="small">ACTIVITIES LOADED</div>
+<div class="metric" id="activityCount">--</div>
+<div class="small">Garmin activities</div>
+</div>
+</div>
+</section>
+
+<section id="recovery">
+<h2>Recovery and sleep</h2>
+<div class="grid">
+<div class="panel">
+<div class="small">WEEKLY HRV AVERAGE</div>
+<div class="metric" id="weeklyHrv">--</div>
+</div>
+<div class="panel">
+<div class="small">NAP DURATION</div>
+<div class="metric" id="naps">--</div>
+</div>
+</div>
+</section>
+
+<section id="training">
+<h2>Recent training</h2>
+<div class="panel" id="activities">Loading Garmin activities...</div>
+</section>
+
+<section id="goal">
+<h2>Toledo Marathon 2027</h2>
+<div class="panel">
+<div class="small">TARGET FINISH TIME</div>
+<div class="metric">3:59:59</div>
+<div class="small">Target pace: 5:41 per km</div>
+<p style="color:var(--lime)">THE ROAD TO SUB-4 HOURS</p>
+</div>
+</section>
+
+<footer>
+RUNNING WITH AI · POWERED BY GARMIN DATA<br>
+2026–2027
+</footer>
+
+<script>
+async function loadData(file) {
+ try {
+  const response = await fetch('./data/'+file+'?t='+Date.now());
+  if (!response.ok) throw new Error('File not found');
+  return await response.json();
+ } catch(error) {
+  console.error(error);
+  return null;
+ }
+}
+
+function records(data,key) {
+ if(Array.isArray(data)) return data;
+ if(data && Array.isArray(data[key])) return data[key];
+ return data ? [data] : [];
+}
+
+function latest(items) {
+ return [...items].sort((a,b)=>
+  String(b.calendarDate||b.startTimeLocal||'')
+  .localeCompare(String(a.calendarDate||a.startTimeLocal||''))
+ )[0];
+}
+
+async function init() {
+ const [hrvData,sleepData,activityData]=await Promise.all([
+  loadData('hrv_30_days.json'),
+  loadData('sleep_30_days.json'),
+  loadData('activities_30_days.json')
+ ]);
+
+ const hrvs=records(hrvData,'hrvSummaries');
+ const sleeps=records(sleepData,'dailySleepDTOs');
+ const activities=records(activityData,'activities');
+
+ const h=latest(hrvs);
+ const s=latest(sleeps);
+
+ if(h) {
+  document.getElementById('hrv').textContent=
+   h.lastNightAvg!=null?h.lastNightAvg+' ms':'--';
+  document.getElementById('weeklyHrv').textContent=
+   h.weeklyAvg!=null?h.weeklyAvg+' ms':'--';
+  document.getElementById('hrvStatus').textContent=
+   h.status||'Status unavailable';
+ }
+
+ if(s) {
+  const seconds=s.sleepTimeSeconds??s.sleepDurationSeconds;
+  if(seconds!=null) {
+   document.getElementById('sleep').textContent=
+    Math.floor(seconds/3600)+'h '+
+    Math.floor(seconds%3600/60)+'m';
+  }
+  document.getElementById('naps').textContent=
+   Math.round((s.napTimeSeconds||0)/60)+' min';
+ }
+
+ document.getElementById('activityCount').textContent=
+  activities.length;
+
+ const area=document.getElementById('activities');
+ area.innerHTML='';
+
+ activities.sort((a,b)=>
+  String(b.startTimeLocal||'').localeCompare(String(a.startTimeLocal||''))
+ ).slice(0,15).forEach(a=>{
+  const div=document.createElement('div');
+  div.className='activity';
+
+  const title=document.createElement('strong');
+  title.textContent=a.activityName||
+   a.activityType?.typeKey||'Activity';
+
+  const details=document.createElement('div');
+  details.className='small';
+  details.textContent=
+   (a.activityType?.typeKey||'Activity')+' · '+
+   (a.distance/1000).toFixed(2)+' km · '+
+   Math.floor(a.duration/60)+' min · '+
+   (a.startTimeLocal||'');
+
+  div.append(title,details);
+  area.appendChild(div);
+ });
+
+ if(!activities.length) {
+  area.textContent='No activity records found.';
+ }
+}
+
+init();
+</script>
+</body>
+</html>
