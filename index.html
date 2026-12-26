@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running with AI - Toledo 2027</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101310;color:#f2f5ef;font-family:Arial,sans-serif}
+header{padding:25px 20px;border-bottom:1px solid #303a30}
+.brand{color:#b8f34a;font-weight:bold;letter-spacing:2px}
+h1{font-size:29px;margin:12px 0 5px}
+p,small{color:#a3ada1}
+main{max-width:850px;margin:auto;padding:20px}
+h2{font-size:19px;margin-top:28px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#1b211c;border:1px solid #303a30;border-radius:13px;padding:17px}
+.metric{font-size:29px;font-weight:bold;color:#b8f34a;margin:12px 0}
+.activity{padding:13px 0;border-bottom:1px solid #303a30}
+footer{text-align:center;padding:30px;color:#899387;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<div class="brand">RUNNING WITH AI</div>
+<h1>Road to Toledo 2027</h1>
+<p>The journey to a sub-4-hour marathon.</p>
+</header>
+<main>
+<h2>Health dashboard</h2>
+<div class="grid">
+<div class="card"><small>HRV</small><div class="metric" id="hrv">--</div><small id="hrvStatus">Loading</small></div>
+<div class="card"><small>Sleep</small><div class="metric" id="sleep">--</div><small>Hours</small></div>
+<div class="card"><small>Activities</small><div class="metric" id="count">--</div><small>Last 30 days</small></div>
+<div class="card"><small>Marathon goal</small><div class="metric">Sub-4</div><small>Hours</small></div>
+</div>
+<h2>Toledo Marathon</h2>
+<div class="card">
+<div class="metric">42.2 km</div>
+<p>Race day: 3 October 2027</p>
+<p>Target: Finish under four hours.</p>
+</div>
+<h2>Recent activities</h2>
+<div class="card" id="activities">Loading Garmin activities...</div>
+<h2>Data connection</h2>
+<div class="card"><p id="connection">Connecting...</p></div>
+</main>
+<footer>RUNNING WITH AI · ROAD TO TOLEDO 2027</footer>
+<script>
+async function getData(file){
+ const r=await fetch("data/"+file+"?t="+Date.now());
+ if(!r.ok)throw Error(file+" unavailable");
+ return r.json();
+}
+function list(data){
+ if(Array.isArray(data))return data;
+ if(data&&typeof data==="object"){
+  for(const v of Object.values(data))if(Array.isArray(v))return v;
+ }
+ return [];
+}
+function value(obj,words){
+ if(!obj)return null;
+ for(const [k,v] of Object.entries(obj)){
+  if(words.some(w=>k.toLowerCase().includes(w))&&typeof v==="number")return v;
+ }
+ return null;
+}
+function label(obj,words){
+ if(!obj)return "";
+ for(const [k,v] of Object.entries(obj)){
+  if(words.some(w=>k.toLowerCase().includes(w))&&typeof v==="string")return v;
+ }
+ return "";
+}
+async function run(){
+ try{
+  const [h,s,a]=await Promise.all([
+   getData("hrv_30_days.json"),
+   getData("sleep_30_days.json"),
+   getData("activities_30_days.json")
+  ]);
+  const hr=list(h),sl=list(s),ac=list(a);
+  const latest=hr[hr.length-1];
+  const night=sl[sl.length-1];
+  const hv=value(latest,["lastnightaverage","lastnight","hrvvalue"]);
+  document.getElementById("hrv").textContent=hv??"--";
+  document.getElementById("hrvStatus").textContent=label(latest,["status"])||"Latest reading";
+  const duration=value(night,["sleepduration"]);
+  document.getElementById("sleep").textContent=duration===null?"--":(duration>24?duration/3600:duration).toFixed(1);
+  document.getElementById("count").textContent=ac.length;
+  const box=document.getElementById("activities");
+  box.textContent="";
+  ac.slice(0,8).forEach(x=>{
+   const item=document.createElement("div");
+   item.className="activity";
+   const name=document.createElement("strong");
+   name.textContent=label(x,["activityname","name"])||"Activity";
+   const details=document.createElement("p");
+   const distance=value(x,["distance"]);
+   details.textContent=label(x,["starttimelocal","starttime"])+" · "+(distance===null?"":(distance/1000).toFixed(2)+" km");
+   item.append(name,details);
+   box.append(item);
+  });
+  document.getElementById("connection").textContent="Garmin data loaded successfully.";
+ }catch(e){
+  document.getElementById("connection").textContent="Could not load Garmin data: "+e.message;
+ }
+}
+run();
+</script>
+</body>
+</html>
