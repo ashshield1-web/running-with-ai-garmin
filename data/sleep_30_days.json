@@ -1,125 +1,5 @@
 [
   {
-    "id": 1795647163000,
-    "userProfilePK": 102211662,
-    "calendarDate": "2026-11-26",
-    "sleepTimeSeconds": 26760,
-    "napTimeSeconds": 0,
-    "sleepWindowConfirmed": true,
-    "sleepWindowConfirmationType": "enhanced_confirmed_final",
-    "sleepStartTimestampGMT": 1795647163000,
-    "sleepEndTimestampGMT": 1795674103000,
-    "sleepStartTimestampLocal": 1795647163000,
-    "sleepEndTimestampLocal": 1795674103000,
-    "autoSleepStartTimestampGMT": null,
-    "autoSleepEndTimestampGMT": null,
-    "sleepQualityTypePK": null,
-    "sleepResultTypePK": null,
-    "unmeasurableSleepSeconds": 0,
-    "deepSleepSeconds": 4920,
-    "lightSleepSeconds": 17880,
-    "remSleepSeconds": 3960,
-    "awakeSleepSeconds": 180,
-    "deviceRemCapable": true,
-    "retro": false,
-    "sleepFromDevice": true,
-    "averageSpO2Value": 93.0,
-    "lowestSpO2Value": 82,
-    "highestSpO2Value": 100,
-    "averageSpO2HRSleep": 61.0,
-    "averageRespirationValue": 13.0,
-    "lowestRespirationValue": 8.0,
-    "highestRespirationValue": 18.0,
-    "awakeCount": 0,
-    "avgSleepStress": 15.0,
-    "ageGroup": "ADULT",
-    "avgHeartRate": 61.0,
-    "sleepScoreFeedback": "POSITIVE_LONG_AND_CONTINUOUS",
-    "sleepScoreInsight": "NONE",
-    "sleepScorePersonalizedInsight": "MOD_EXERCISE_POS_EXCELLENT_OR_GOOD_SLEEP_ACTIVE_DAY",
-    "sleepScores": {
-      "totalDuration": {
-        "qualifierKey": "EXCELLENT",
-        "optimalStart": 28200.0,
-        "optimalEnd": 28200.0
-      },
-      "stress": {
-        "qualifierKey": "GOOD",
-        "optimalStart": 0.0,
-        "optimalEnd": 15.0
-      },
-      "awakeCount": {
-        "qualifierKey": "EXCELLENT",
-        "optimalStart": 0.0,
-        "optimalEnd": 1.0
-      },
-      "overall": {
-        "value": 86,
-        "qualifierKey": "GOOD"
-      },
-      "remPercentage": {
-        "value": 15,
-        "qualifierKey": "FAIR",
-        "optimalStart": 21.0,
-        "optimalEnd": 31.0,
-        "idealStartInSeconds": 5619.6,
-        "idealEndInSeconds": 8295.6
-      },
-      "restlessness": {
-        "qualifierKey": "EXCELLENT",
-        "optimalStart": 0.0,
-        "optimalEnd": 5.0
-      },
-      "lightPercentage": {
-        "value": 67,
-        "qualifierKey": "FAIR",
-        "optimalStart": 30.0,
-        "optimalEnd": 64.0,
-        "idealStartInSeconds": 8028.0,
-        "idealEndInSeconds": 17126.4
-      },
-      "deepPercentage": {
-        "value": 18,
-        "qualifierKey": "EXCELLENT",
-        "optimalStart": 16.0,
-        "optimalEnd": 33.0,
-        "idealStartInSeconds": 4281.6,
-        "idealEndInSeconds": 8830.8
-      }
-    },
-    "sleepVersion": 2,
-    "sleepNeed": {
-      "userProfilePk": 102211662,
-      "calendarDate": "2026-11-26",
-      "deviceId": 3500001291,
-      "timestampGmt": "2026-11-25T22:20:12",
-      "baseline": 470,
-      "actual": 540,
-      "feedback": "HIGHLY_INCREASED",
-      "trainingFeedback": "NO_CHANGE",
-      "sleepHistoryAdjustment": "INCREASING",
-      "hrvAdjustment": "NO_CHANGE",
-      "napAdjustment": "NO_CHANGE",
-      "displayedForTheDay": true,
-      "preferredActivityTracker": true
-    },
-    "nextSleepNeed": {
-      "userProfilePk": 102211662,
-      "calendarDate": "2026-11-27",
-      "deviceId": 3500001291,
-      "timestampGmt": "2026-11-26T19:37:21",
-      "baseline": 470,
-      "actual": 490,
-      "feedback": "INCREASED",
-      "trainingFeedback": "NO_CHANGE",
-      "sleepHistoryAdjustment": "INCREASING",
-      "hrvAdjustment": "NO_CHANGE",
-      "napAdjustment": "NO_CHANGE",
-      "displayedForTheDay": true,
-      "preferredActivityTracker": true
-    }
-  },
-  {
     "id": 1795726484000,
     "userProfilePK": 102211662,
     "calendarDate": "2026-11-27",
@@ -3558,6 +3438,45 @@
       "preferredActivityTracker": true
     },
     "nextSleepNeed": {
+      "userProfilePk": 102211662,
+      "calendarDate": "2026-12-27",
+      "deviceId": 3500001291,
+      "timestampGmt": "2026-12-26T05:38:50",
+      "baseline": 470,
+      "actual": 540,
+      "feedback": "HIGHLY_INCREASED",
+      "trainingFeedback": "NO_CHANGE",
+      "sleepHistoryAdjustment": "INCREASING",
+      "hrvAdjustment": "NO_CHANGE",
+      "napAdjustment": "NO_CHANGE",
+      "displayedForTheDay": true,
+      "preferredActivityTracker": true
+    }
+  },
+  {
+    "id": null,
+    "userProfilePK": null,
+    "calendarDate": null,
+    "sleepTimeSeconds": null,
+    "napTimeSeconds": null,
+    "sleepWindowConfirmed": null,
+    "sleepWindowConfirmationType": null,
+    "sleepStartTimestampGMT": null,
+    "sleepEndTimestampGMT": null,
+    "sleepStartTimestampLocal": null,
+    "sleepEndTimestampLocal": null,
+    "autoSleepStartTimestampGMT": null,
+    "autoSleepEndTimestampGMT": null,
+    "sleepQualityTypePK": null,
+    "sleepResultTypePK": null,
+    "unmeasurableSleepSeconds": null,
+    "deepSleepSeconds": null,
+    "lightSleepSeconds": null,
+    "remSleepSeconds": null,
+    "awakeSleepSeconds": null,
+    "deviceRemCapable": false,
+    "retro": false,
+    "sleepNeed": {
       "userProfilePk": 102211662,
       "calendarDate": "2026-12-27",
       "deviceId": 3500001291,

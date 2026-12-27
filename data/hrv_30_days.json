@@ -1,21 +1,6 @@
 {
   "hrvSummaries": [
     {
-      "calendarDate": "2026-11-26",
-      "weeklyAvg": 70,
-      "lastNightAvg": 84,
-      "lastNight5MinHigh": 113,
-      "baseline": {
-        "lowUpper": 55,
-        "balancedLow": 64,
-        "balancedUpper": 114,
-        "markerValue": 0.30999756
-      },
-      "status": "BALANCED",
-      "feedbackPhrase": "HRV_BALANCED_8",
-      "createTimeStamp": "2026-11-26T07:18:11.274"
-    },
-    {
       "calendarDate": "2026-11-27",
       "weeklyAvg": 71,
       "lastNightAvg": 79,
