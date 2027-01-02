@@ -172,12 +172,12 @@
     "qualifyingDive": false,
     "activityUUID": "abbf7cc7-8aed-4644-b853-81294be45887",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25554776644,
@@ -256,12 +256,12 @@
     "qualifyingDive": false,
     "activityUUID": "1efb8aea-a958-4b73-8447-af52a749d1e9",
     "pr": false,
-    "manualActivity": false,
     "favorite": true,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25554679606,
@@ -340,12 +340,12 @@
     "qualifyingDive": false,
     "activityUUID": "98369097-57b7-4da7-b5c1-735df0a87d4d",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25547037399,
@@ -425,12 +425,12 @@
     "qualifyingDive": false,
     "activityUUID": "5ec767a1-612e-451f-8bf7-04805415ef85",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25546910706,
@@ -509,12 +509,12 @@
     "qualifyingDive": false,
     "activityUUID": "36a63405-000f-4728-884e-5eaf283d1a8e",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25535265264,
@@ -677,12 +677,12 @@
     "qualifyingDive": false,
     "activityUUID": "ad95722c-8ac8-4be6-8cb8-0a06399b86cb",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25534805581,
@@ -761,12 +761,12 @@
     "qualifyingDive": false,
     "activityUUID": "9f50e673-4814-488c-aa33-8c3b39344677",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25503057575,
@@ -845,12 +845,12 @@
     "qualifyingDive": false,
     "activityUUID": "8931bc14-5dc1-40ef-910f-cdc6af9bb8b3",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25495407797,
@@ -929,12 +929,12 @@
     "qualifyingDive": false,
     "activityUUID": "dd88c22f-aa2e-4f19-b821-e94a7b0e2760",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25461601754,
@@ -1111,12 +1111,12 @@
     "qualifyingDive": false,
     "activityUUID": "40684981-0fa6-405f-89ec-7a439bfbd4fb",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25392617090,
@@ -1282,12 +1282,12 @@
     "qualifyingDive": false,
     "activityUUID": "e42c7388-b89c-489c-b6bc-4801b56bc16e",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25373339537,
@@ -1451,12 +1451,12 @@
     "qualifyingDive": false,
     "activityUUID": "b676562a-c64d-44fd-a73b-34d396d72c7e",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   },
   {
     "activityId": 25331825237,
@@ -1620,11 +1620,11 @@
     "qualifyingDive": false,
     "activityUUID": "94f96f59-5010-4d13-93b5-1529a16885a7",
     "pr": false,
-    "manualActivity": false,
     "favorite": false,
+    "autoCalcCalories": false,
     "elevationCorrected": false,
-    "parent": false,
+    "manualActivity": false,
     "decoDive": false,
-    "autoCalcCalories": false
+    "parent": false
   }
 ]
